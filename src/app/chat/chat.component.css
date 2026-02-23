@@ -1,0 +1,170 @@
+.modern-chat-container {
+  height: 85vh;
+  margin: 20px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 0 !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+.chat-main-layout {
+  display: flex;
+  width: 100%;
+}
+
+/* Sidebar */
+.chat-sidebar {
+  width: 320px;
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  background: #fdfdfd;
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  background: #1e88e5;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contact List */
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  gap: 15px;
+}
+
+.contact-item:hover { background: #f5faff; }
+.contact-item.active { background: #e3f2fd; border-left: 4px solid #1e88e5; }
+
+.contact-avatar {
+  width: 45px;
+  height: 45px;
+  background: #eee;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Message Viewport */
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f4f7f9;
+}
+
+.window-header {
+  padding: 15px 25px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.messages-viewport {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Message Bubbles */
+.message-row {
+  display: flex;
+  width: 100%;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 18px 18px 18px 4px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.message-row.me {
+  justify-content: flex-end;
+}
+
+.message-row.me .message-bubble {
+  background: #1e88e5;
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  margin-top: 5px;
+  opacity: 0.6;
+  text-align: right;
+}
+
+/* Attachments */
+.clickable-img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.file-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Input Area */
+.input-container {
+  padding: 20px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.input-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.input-actions input[type="text"] {
+  flex: 1;
+  border: none;
+  background: #f0f2f5;
+  padding: 12px 20px;
+  border-radius: 25px;
+  outline: none;
+}

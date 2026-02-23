@@ -1,0 +1,24 @@
+<div class="login-page" style="min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, #e0f7fa, #c8e6c9);">
+  <mat-card style="width:100%; max-width:420px; padding:40px; border-radius:20px; box-shadow:0 12px 24px rgba(0,0,0,0.15);">
+    <h2 style="text-align:center; color:#1e88e5; font-size:2rem; margin-bottom:8px;">Welcome Back!</h2>
+    <p style="text-align:center; color:gray; margin-bottom:24px;">Please login to your account</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" style="display:flex; flex-direction:column; gap:20px;">
+      <mat-form-field appearance="fill">
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput placeholder="Email" formControlName="email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput type="password" placeholder="Password" formControlName="password" />
+      </mat-form-field>
+
+      
+
+      <button mat-flat-button color="primary" style="width:100%; padding:14px; font-size:1rem; border-radius:24px;" [disabled]="loading || form.invalid">
+        Login
+      </button>
+    </form>
+  </mat-card>
+</div>

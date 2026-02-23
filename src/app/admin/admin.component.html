@@ -1,0 +1,94 @@
+<mat-sidenav-container class="admin-container">
+  <mat-sidenav mode="side" opened class="admin-sidebar">
+    <div class="sidebar-header">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>ADMIN PANEL</span>
+    </div>
+    <mat-nav-list>
+      <a mat-list-item class="active">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item (click)="logout()">
+        <mat-icon matListItemIcon>logout</mat-icon>
+        <span matListItemTitle>Sign Out</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="admin-toolbar">
+      <span>System Overview</span>
+      <span class="spacer"></span>
+      <span class="user-info">Logged in as: <strong>{{ adminName }}</strong></span>
+    </mat-toolbar>
+
+    <div class="dashboard-body">
+      <div class="stats-grid">
+        <mat-card class="stat-card blue">
+          <mat-icon>people</mat-icon>
+          <div class="val">1,240</div>
+          <div class="label">Total Users</div>
+        </mat-card>
+        <mat-card class="stat-card green">
+          <mat-icon>forum</mat-icon>
+          <div class="val">856</div>
+          <div class="label">Messages Today</div>
+        </mat-card>
+        <mat-card class="stat-card purple">
+          <mat-icon>security</mat-icon>
+          <div class="val">Active</div>
+          <div class="label">System Status</div>
+        </mat-card>
+      </div>
+
+      <mat-card class="table-container">
+        <div class="table-header">
+          <h3>User Management</h3>
+          <button mat-flat-button color="accent">
+            <mat-icon>person_add</mat-icon> Add User
+          </button>
+        </div>
+
+        <table mat-table [dataSource]="usersData" class="full-width-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let user">{{user.name}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let user">{{user.email}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let user">
+              <span class="badge" [class.admin-badge]="user.role === 'admin'">{{user.role}}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let user">
+              <span class="status-dot" [class.online]="user.status === 'Online'"></span>
+              {{user.status}}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let user">
+              <button mat-icon-button color="warn" (click)="deleteUser(user.id)" [disabled]="user.role === 'admin'">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </mat-card>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

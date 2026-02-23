@@ -1,0 +1,66 @@
+<div class="dashboard-container">
+
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <mat-icon class="header-icon">dashboard</mat-icon>
+      <span class="header-title">Welcome back, User!</span>
+    </div>
+    <button class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <div class="dashboard-wrapper">
+
+    <!-- Overview Section -->
+    <section class="intro-section">
+      <h2>Overview</h2>
+      <p>
+        This dashboard gives you a quick snapshot of your activity. 
+        Track messages, monitor active users, and stay updated with notifications. 
+        Below, you can also join the live chat and collaborate instantly.
+      </p>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-container">
+      <mat-card class="card card-blue">
+        <mat-card-header>
+          <mat-icon>message</mat-icon>
+          <mat-card-title>Total Messages</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>125 messages sent</mat-card-content>
+      </mat-card>
+
+      <mat-card class="card card-green">
+        <mat-card-header>
+          <mat-icon>group</mat-icon>
+          <mat-card-title>Active Users</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>32 users online</mat-card-content>
+      </mat-card>
+
+      <mat-card class="card card-purple">
+        <mat-card-header>
+          <mat-icon>notifications</mat-icon>
+          <mat-card-title>Notifications</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>8 unread notifications</mat-card-content>
+      </mat-card>
+    </section>
+
+    <!-- Chat Section -->
+    <section class="chat-section">
+      <mat-card class="chat-card">
+        <mat-card-title>Live Chat</mat-card-title>
+        <mat-card-content>
+          <app-chat></app-chat>
+        </mat-card-content>
+      </mat-card>
+    </section>
+
+  </div>
+</div>

@@ -1,0 +1,214 @@
+/* Dashboard Container */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f9fafb;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111827;
+  color: #fff;
+  padding: 15px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background-color: #0ea5e9;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #0284c7;
+}
+
+/* Dashboard Wrapper (Center Content) */
+.dashboard-wrapper {
+  max-width: 1200px;  /* limits width on large screens */
+  margin: 20px auto;
+  width: 95%; /* gives padding on edges */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Overview Section */
+.intro-section {
+  padding: 20px;
+  background: #e0f2fe;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.intro-section h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.intro-section p {
+  font-size: 16px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* Cards Grid */
+.cards-container {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* responsive */
+}
+
+/* Cards */
+.card {
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-blue {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.card-green {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.card-purple {
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+}
+
+/* Chat Section */
+.chat-section {
+  margin-top: 20px;
+}
+
+.chat-card {
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  padding: 15px;
+  background: #ffffff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .dashboard-wrapper {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    width: 95%;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .logout-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 425px) {
+  /* Prevent horizontal scroll */
+  .dashboard-container,
+  .dashboard-wrapper,
+  .cards-container,
+  .intro-section,
+  .chat-card {
+    max-width: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Header adjustments */
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .header-title {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .logout-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 0;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+
+  /* Cards stack neatly */
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card {
+    min-height: 120px;
+    text-align: center;
+  }
+
+  /* Overview section readability */
+  .intro-section {
+    padding: 15px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .intro-section h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .intro-section p {
+    font-size: 14px;
+    text-align: justify;
+  }
+
+  /* Chat section */
+  .chat-card {
+    padding: 15px;
+    border-radius: 10px;
+  }
+}

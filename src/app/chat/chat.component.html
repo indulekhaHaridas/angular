@@ -1,0 +1,110 @@
+<mat-card class="modern-chat-container">
+  <div class="chat-main-layout">
+    
+    <div class="chat-sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile">
+          <div class="avatar">{{ authService.getCurrentUser()?.name?.charAt(0) }}</div>
+          <span>{{ authService.getCurrentUser()?.name }}</span>
+        </div>
+        <button mat-icon-button (click)="createGroup()" matTooltip="New Group">
+          <mat-icon>add_circle_outline</mat-icon>
+        </button>
+      </div>
+
+      <mat-tab-group [(selectedIndex)]="tabIndex" class="sidebar-tabs">
+        <mat-tab label="Private">
+          <div class="contact-list">
+            <div *ngFor="let user of users" 
+                 class="contact-item" 
+                 [class.active]="selectedUserId === user.id"
+                 (click)="selectUser(user)">
+              <div class="contact-avatar">{{ user.name.charAt(0) }}</div>
+              <div class="contact-info">
+                <span class="contact-name">{{ user.name }}</span>
+                <span class="contact-status">Online</span>
+              </div>
+              <span *ngIf="unreadPrivate[user.id]" class="unread-badge">{{ unreadPrivate[user.id] }}</span>
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab label="Groups">
+          <div class="contact-list">
+            <div *ngFor="let group of groups" 
+                 class="contact-item" 
+                 [class.active]="selectedGroupId === group.id"
+                 (click)="selectGroup(group.id)">
+              <div class="contact-avatar group"><mat-icon>group</mat-icon></div>
+              <div class="contact-info">
+                <span class="contact-name">{{ group.name }}</span>
+              </div>
+              <span *ngIf="unreadGroup[group.id]" class="unread-badge">{{ unreadGroup[group.id] }}</span>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+
+    <div class="chat-window">
+      <div class="window-header" *ngIf="selectedUserId || selectedGroupId">
+        <mat-icon>{{ selectedGroupId ? 'group' : 'person' }}</mat-icon>
+        <h3>{{ selectedGroupId ? 'Group Chat' : getUserName(selectedUserId!) }}</h3>
+      </div>
+
+      <div class="messages-viewport" #scrollMe [scrollTop]="scrollMe.scrollHeight">
+        <div class="placeholder" *ngIf="!selectedUserId && !selectedGroupId">
+          <mat-icon>forum</mat-icon>
+          <p>Select a conversation to start chatting</p>
+        </div>
+
+        <div *ngFor="let msg of (tabIndex === 0 ? privateMessages : groupMessages),trackBy: trackByMsg" 
+             class="message-row" 
+             [class.me]="msg.from === chatService.currentUser?.id">
+          
+          <div class="message-bubble">
+            <div class="sender-name" *ngIf="selectedGroupId && msg.from !== chatService.currentUser?.id">
+              {{ getUserName(msg.from) }}
+            </div>
+            
+            <div class="message-text" *ngIf="msg.text">{{ msg.text }}</div>
+
+            <div class="message-attachment" *ngIf="msg.file">
+              <img *ngIf="isImage(msg.fileName || '')" 
+                   [src]="msg.file" 
+                   (click)="downloadFile(msg.file, msg.fileName)"
+                   class="clickable-img" />
+              
+              <div *ngIf="!isImage(msg.fileName || '')" class="file-box" (click)="downloadFile(msg.file, msg.fileName)">
+                <mat-icon>insert_drive_file</mat-icon>
+                <span>{{ msg.fileName }}</span>
+              </div>
+            </div>
+
+            <div class="message-time">{{ msg.ts | date:'shortTime' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-container" *ngIf="selectedUserId || selectedGroupId">
+        <div class="attachment-preview" *ngIf="fileData">
+          <mat-icon>attachment</mat-icon>
+          <span>{{ fileName }}</span>
+          <button mat-icon-button (click)="fileData = undefined"><mat-icon>close</mat-icon></button>
+        </div>
+        
+        <div class="input-actions">
+          <input type="file" #fileInput style="display:none" (change)="onFileChange($event)">
+          <button mat-icon-button (click)="fileInput.click()" color="primary">
+            <mat-icon>add_photo_alternate</mat-icon>
+          </button>
+          
+          <input type="text" [(ngModel)]="text" placeholder="Write a message..." (keyup.enter)="send()" />
+          
+          <button mat-fab color="primary" (click)="send()" [disabled]="!text.trim() && !fileData">
+            <mat-icon>send</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-card>
